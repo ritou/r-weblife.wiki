@@ -1,1 +1,1 @@
-Welcome to the r-weblife wiki!
+* [OAuth](https://github.com/ritou/r-weblife/wiki/OAuth)
