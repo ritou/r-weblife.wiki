@@ -1,8 +1,8 @@
 # OAuth 2.0において、Client側で気を付けなければいけないこと
 
 参考:
-* [https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-threatmodel/]
-* [https://datatracker.ietf.org/doc/draft-ietf-oauth-v2/]
+* https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-threatmodel/
+* https://datatracker.ietf.org/doc/draft-ietf-oauth-v2/
 
 あえて細かくClient Type(public, confidential)単位の記述をしていないが, 今後整理するかもしれない.
 
