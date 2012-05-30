@@ -101,8 +101,30 @@ redirect_uriの処理の後に別のURLに遷移させる際は, 許可された
 
 プロキシ, キャッシュ, アクセスログの観点からHTTP Authorization Headerを利用する.
 
+## ユーザー識別子
+
+### Serverから受け取ったユーザー識別子をClient上でユニークなユーザー識別子に紐づける
+
+ServerがPPIDに対応していない場合, 
+Serverから受け取ったユーザー識別子をClientサービス内のメインのユーザー識別子としてそのまま使いまわすことにより, Client間の名寄せのリスクが存在する.
+
+Client上でユニークなユーザー識別子を用意し, Serverから受けとった識別子をそれに紐づける形で管理を行う.
+
+### 複数Server連携時にはユーザー識別子の重複を避けるため, Server識別子とユーザー識別子を用いる
+
+Serverから受け取るユーザー識別子は各Server単位, もしくはServerとClient ID単位で一意となる.
+複数のServerと連携する際は, Serverの識別子とユーザー識別子の組み合わせを用いる.
+
+サーバー識別子としては次のような値を利用する.
+- Serverのドメイン
+- Serverのドメイン＋Client ID
+
+### リソースアクセスにユーザー識別子が不要な場合には, 紐づけにハッシュ値を用いる
+
+TBD
+
 ## その他
 
-### 可能な限りユーザーのCredentialを扱わない
+### 可能な限りユーザーのCredential(ID/PW)を扱わない
 
-Resource Owner Password Credentials Flowはなるべく利用しない
+Resource Owner Password Credentials Flowは利用しない
