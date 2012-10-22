@@ -82,4 +82,4 @@ Client Credentials Grantを利用するAPIがある場合は以下のように�
 * Public Clientにはclient_secretを発行せず、Client Credentials Grant対応APIにはアクセスさせない(Token EndpointでAccess Tokenを発行しない)
 * Googleのように一つの"Project"配下にPublic, PrivateなClientをいくつかぶら下げ、PrivateなClientのみにClient Credentials Grant対応APIを提供する形式にする
 
-Client Credentials Grantを利用するAPIがない場合はclient_secretの有無はあまり気にしなくてもよい
+Client Credentials Grantを利用するAPIがない場合はclient_secret<s>の有無はあまり気にしなくてもよい</s>が漏洩しても直ちに命に影響は無い。
