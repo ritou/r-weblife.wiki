@@ -29,17 +29,18 @@ OAuth 2.0においてPublic Clientをどう扱うかについて自分の考え�
 
 ### シナリオ
 
-サービスB自体はリソースアクセスの必要がないため、**アクセストークン受け渡しにフラグメントを利用してサーバーにログが残らない** Implicit Grantを選択する。
+サービスB自体はリソースアクセスの必要がないため、**アクセストークン受け渡しにフラグメントを利用してサーバーにログが残らない** Implicit Grantを選択する。  
+Token Info APIとして発行先のclient_id検証用のAPIを定義している。  
 
 * サービスBの開発者はSDKを呼び出す数行のコードを自らが管理しているサービスに張り付ける。このときclient_idを指定し、redirect_uriも事前にサービスAに登録してあるものを指定する
 * ユーザーアクションにより、OAuth 2.0のAuthorization Requestが送られる(response_type=token)
 * ユーザー同意の後、サービスAはredirect_uriにフラグメントとしてAccess Tokenを受け取る
-* SDKはそのAccess Tokenを用いてToken Info APIにアクセス(Access Token置き換え攻撃対策)
-* レスポンスからAccess Tokenが正しいClient(自分自身)に発行されたことなどを確認し、リソースアクセス
+* (SDKはそのAccess Tokenを用いてToken Info APIにアクセス、正しいClient(自分自身)に発行されたことなどを確認)
+* リソースアクセス
 
 ### 課題
 
-* Access Tokenをフラグメントとして受け渡しするため、置換攻撃への対策が必要 : Token Info API( or ConnectならID Tokenなど)。いずれにせよ、client側の検証が必要。やってくれないと困る。
+* サービスBへの認証とかしてないのに、Access Token置換攻撃への対策は必要? : 単純にサーバーAのリソースにアクセスしているだけなら不要という意見もあると思うが、「clientからしたら有効なAccessToken欲しいだけかもしれないけど、Serverからしたら他のとこに発行したやつ使えるのって気持ち悪いじゃん？」ぐらいの感覚で書いている。
 * 少ししか使えないの？Token Refreshは不要？ : ブラウザなら同意画面を出さないAuthorization Requestなどを用いてAccess Tokenを更新できるかも。OAuth 2.0の仕様に定義されてはいない。
 
 ## モバイルアプリ/ネイティブアプリ : Public Client + Authorization Code Grant(no client_secret)
@@ -95,5 +96,5 @@ Client Credentials Grantを利用するAPIがない場合はclient_secret<s>の�
 
 今のところこんな感じが良いのではと思っている。
 
-* JSアプリ : Implicit Grant + Token検証API実装
+* JSアプリ : Implicit Grant（必要ならば + Token検証API)
 * モバイル/ネイティブアプリ : client_secretなしのAuthorization Code Grant 
