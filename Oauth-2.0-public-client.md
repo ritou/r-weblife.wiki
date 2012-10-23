@@ -1,7 +1,10 @@
-# Public Clientの扱い
+# Public Clientの扱い(既にAuthorization Code GrantをサポートしているServer編)
 ***
 
-OAuth 2.0においてPublic Clientをどう扱うかについて自分の考えを残しておく。  
+下記のことを意識して書いているので、汎用的なものではなくなったかもしれない。
+
+* 既にAuthorization Code Grantをサポートしていて、Public Clientへの対応を検討しているServerはどのように機能を拡張していくべきか
+* Public ClientからのOAuth 2.0利用をどのように実装すべきか
 
 ## Public Clientとは
 
@@ -14,12 +17,15 @@ OAuth 2.0においてPublic Clientをどう扱うかについて自分の考え�
 > authentication via any other means.
 
 一言で「client_secretを安全に保管できない環境で動作するアプリケーション」などと説明されることが多い。    
-これらのPublic Clientの中にもいくつかの特徴を持つアプリケーションが存在し、それぞれに適しているGrant Typeがあるように思っている。  
+今回は下記のようなアプリについてまとめる。
 
-## JSアプリ : Public Client + Implicit Grant
+* JavaScriptで動作するアプリ
+* モバイル/ネイティブアプリ(OAuthの結果を認証に利用する)
+* モバイル/ネイティブアプリ(OAuthの結果を認証に利用しない)
 
-実はあまりOAuth 2.0を用いたJSアプリというものを意識したことがないので誰かと議論したい点ではある。  
-今は亡き(まだ亡くなってない？)Twitter @anywhereのようなものをイメージする。  
+## JSアプリ(OAuthの結果を認証に利用しない) : Public Client + Implicit Grant
+
+ここでは今は亡き(まだ亡くなってない？)Twitter @anywhereのようなものをイメージする。  
 
 ### 登場人物
 
@@ -30,51 +36,78 @@ OAuth 2.0においてPublic Clientをどう扱うかについて自分の考え�
 ### シナリオ
 
 サービスB自体はリソースアクセスの必要がないため、**アクセストークン受け渡しにフラグメントを利用してサーバーにログが残らない** Implicit Grantを選択する。  
-Token Info APIとして発行先のclient_id検証用のAPIを定義している。  
 
 * サービスBの開発者はSDKを呼び出す数行のコードを自らが管理しているサービスに張り付ける。このときclient_idを指定し、redirect_uriも事前にサービスAに登録してあるものを指定する
 * ユーザーアクションにより、OAuth 2.0のAuthorization Requestが送られる(response_type=token)
 * ユーザー同意の後、サービスAはredirect_uriにフラグメントとしてAccess Tokenを受け取る
-* (SDKはそのAccess Tokenを用いてToken Info APIにアクセス、正しいClient(自分自身)に発行されたことなどを確認)
 * リソースアクセス
 
 ### 課題
 
-* サービスBへの認証とかしてないのに、Access Token置換攻撃への対策は必要? : 単純にサーバーAのリソースにアクセスしているだけなら不要という意見もあると思うが、「clientからしたら有効なAccessToken欲しいだけかもしれないけど、Serverからしたら他のとこに発行したやつ使えるのって気持ち悪いじゃん？」ぐらいの感覚で書いている。
-* 少ししか使えないの？Token Refreshは不要？ : ブラウザなら同意画面を出さないAuthorization Requestなどを用いてAccess Tokenを更新できるかも。OAuth 2.0の仕様に定義されてはいない。
+* AccessToken置換攻撃への対策は必要？ : 今回の例はバックエンドにAccessTokenを送りリソースアクセスしたり認証に利用したりしていないのでしていない。CSRF対策としてはstateパラメータを利用する
+* AccessTokenの有効期限の間しか使えないの？Token Refreshは不要？ : ブラウザなら同意画面を出さないAuthorization Requestなどを用いてAccess Tokenを更新できるかも。OAuth 2.0の仕様に定義されてはいない。
 
-## モバイルアプリ/ネイティブアプリ : Public Client + Authorization Code Grant(no client_secret)
+### JSアプリがOAuthの結果を認証に利用する場合
+
+イメージができないが、バックエンドってのとJSが動いているサービスが同一であれば、Authorization Code Grantでやればいいと思う。
+
+こんな例はあるのか？
+* サービスCの上でサービスBのJSアプリが動いている
+* サービスBのアプリはサービスAのOAuthの結果をサービスBのバックエンドに送って認証* サービスBのアプリはサービスCのコンテンツをサービスAのタイムラインに流す
+
+## モバイルアプリ/ネイティブアプリ(OAuthの結果を認証に利用する) : **Private Client** + Authorization Code Grant
 
 ### 登場人物
 
 * サービスA : OAuth 2.0に従い **APIアクセスを提供している** サービス。iOS/Android SDK(公式アプリ使ってたり使ってなかったり)も提供している
-* サービスC : SDKを用いてユーザーにサービスAのリソースにアクセスさせるアプリケーションを開発
-* ユーザー : サービスCのアプリを利用
+* サービスD : SDKを用いてユーザーにサービスAのリソースにアクセスさせるアプリケーションを開発。 **バックエンドにTokenを送って認証に利用している** 
+* ユーザー : サービスDのアプリを利用
 
 ### シナリオ
 
 JSアプリとは異なり、カスタムURIスキームにはクエリパラメータがついていても特に問題にならない＝フラグメント必須という条件がなくなると考えられる。  
-この条件において、Access Token置き換え問題対策を考える。  
-JSアプリ向けにToken検証APIを提供するならImplicitでいいのではという意見もあると思う。たしかにそれほど大きな違いはない。  
-Implicit+Token検証APIではAccess Token発行後にclient_idの値を検証するが、client_secretなしのAuthorization Code FlowではAccess Token発行時にclient_idをチェックするぐらいである。  
-**開発者が意識せずにclient_idの検証ができるという点から** 、Authorization Codeの利用を推す。
+Implicit Grant + バックエンドにAccess Token送って認証するよりは、もうバックエンドにAuthorization Codeを送って処理を任せればいい。
 
-* サービスCの開発者はSDKを呼び出す数行のコードを自らが管理しているアプリに張り付ける。このときclient_idを指定し、redirect_uriも事前にサービスAに登録してあるものを指定する。
+* サービスDの開発者はサービスAのSDKを自らが管理しているアプリに導入する。このときclient_idを指定し、redirect_uriも事前にサービスAに登録してあるものを指定する。
 * ユーザーアクションにより、OAuth 2.0のAuthorization Requestが送られる。(response_type=code)
-* ユーザー同意の後、サービスAはredirect_uriにクエリパラメータとしてAuthorization Codeを付加する
-* SDKはそのAuthorization CodeとClient IDを用いてAccess Tokenを要求する(client_secretは空白)
-* SDKはレスポンスに含まれるAccess Tokenを取得して利用
+* ユーザー同意の後、サービスAはサービスDのredirect_uriにクエリパラメータとしてcode(Authorization Code), stateを付加する
+* サービスDはSDKの関数からもらったcodeをバックエンドのシステムに送信
+* サービスDのバックエンドは保存してあるclient_secretを用いてAccess Tokenに交換し、Profile APIなどをたたいてユーザー認証を行う
+* サービスDのモバイルアプリはその結果とAccess Tokenをもらう
+
+### 課題
+
+* カスタムURIスキームの信頼性 : 同じ値を利用するアプリがいたらどうなるか、などの解はまだ持っていない
+
+## モバイルアプリ/ネイティブアプリ(OAuthの結果を認証に利用しない) : Public Client + Authorization Code Grant
+
+### 登場人物
+
+* サービスA : OAuth 2.0に従い **APIアクセスを提供している** サービス。iOS/Android SDK(公式アプリ使ってたり使ってなかったり)も提供している
+* サービスE : SDKを用いてユーザーにサービスAのリソースにアクセスさせるアプリケーションを開発。 **バックエンドにTokenを送って認証に利用していない** 
+* ユーザー : サービスEのアプリを利用
+
+### シナリオ
+
+JSアプリとは異なり、カスタムURIスキームにはクエリパラメータがついていても特に問題にならない＝フラグメント必須という条件がなくなると考えられる。  
+
+既にAuthorization Code GrantをサポートしてるServerを想定しているため、ここではclient_secretなしのAuthorization Code Grantを利用する。
+
+* サービスEの開発者はサービスAのSDKを自らが管理しているアプリに導入する。このときclient_idを指定し、redirect_uriも事前にサービスAに登録してあるものを指定する。
+* ユーザーアクションにより、OAuth 2.0のAuthorization Requestが送られる。(response_type=code)
+* ユーザー同意の後、サービスAはサービスEのredirect_uriにクエリパラメータとしてcode(Authorization Code), stateを付加する
+* SDKはstateパラメータをチェックし、Access Tokenを要求する(code, client_id, redirect_uriを指定。client_secretは空白)
+* サービスEはSDKの関数からもらったAccess Tokenを利用
 
 ### 課題
 
 * カスタムURIスキームの信頼性 : 同じ値を利用するアプリがいたらどうなるか、などの解はまだ持っていない
 * Client Authenticationの強度低下 : client_idのみでAccess Tokenを取得できるという意味ではImplicitと同レベル。公式アプリを母艦にするタイプならAndroidのパッケージ署名などで少し制限できる
-* クエリパラメータにAuthorization Codeを指定する是非 : HTTPのURLと異なり、カスタムURIスキームなら問題ないと考えている
 
 ## Client Authenticationの認証強度
 
 * client_idのみの認証となる
-* なりすましをふせぐためにServer側ができることは、利用できるredirect_uriを制限すること
+* なりすましをふせぐためにServer側ができることは、利用できるredirect_uriを制限することぐらい
 
 ## Secret漏えいのリスク
 
@@ -90,11 +123,17 @@ Client Credentials Grantを利用するAPIがある場合は以下のように�
 * Public Clientにはclient_secretを発行せず、Client Credentials Grant対応APIにはアクセスさせない(Token EndpointでAccess Tokenを発行しない)
 * Googleのように一つの"Project"配下にPublic, PrivateなClientをいくつかぶら下げ、PrivateなClientのみにClient Credentials Grant対応APIを提供する形式にする
 
-Client Credentials Grantを利用するAPIがない場合はclient_secret<s>の有無はあまり気にしなくてもよい</s>が漏洩しても直ちに命に影響は無い。
+Client Credentials Grantを利用するAPIがない場合はclient_secretが漏洩しても直ちに命に影響は無い。
 
-##まとめ
+## まとめ
 
-今のところこんな感じが良いのではと思っている。
+### Client側はどう実装していくべきか
 
-* JSアプリ : Implicit Grant（必要ならば + Token検証API)
-* モバイル/ネイティブアプリ : client_secretなしのAuthorization Code Grant 
+* JSアプリから使いたいときはImplicit Grant
+* モバイル/ネイティブアプリでOAuth結果を認証に使わない場合はImplicit Grantもしくはclient_secretなしのAuthorization Code Grant
+* モバイル/ネイティブアプリでOAuth結果を認証に使う場合はclient_secretありのAuthorization Code Grantでやらせればいいじゃない
+
+### Server側はどう実装していくべきか
+
+* モバイル/ネイティブアプリに使わせたいならclient_secretなしのAuthorization Code Grantをサポートするだけで良い
+* JSアプリからも使わせたいならImplicit Grantをサポート
