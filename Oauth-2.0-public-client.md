@@ -14,8 +14,7 @@ OAuth 2.0においてPublic Clientをどう扱うかについて自分の考え�
 > authentication via any other means.
 
 一言で「client_secretを安全に保管できない環境で動作するアプリケーション」などと説明されることが多い。  
-
-これらのPublic Clientの中にもいくつかの特徴を持つアプリケーションが存在し、それぞれに適しているGrant Typeがあるように見える。
+これらのPublic Clientの中にもいくつかの特徴を持つアプリケーションが存在し、それぞれに適しているGrant Typeがあるように思っている。
 
 ## JSアプリ : Public Client + Implicit Grant
 
@@ -24,27 +23,26 @@ OAuth 2.0においてPublic Clientをどう扱うかについて自分の考え�
 
 ### 登場人物
 
-* サービスA : OAuth 2.0に従い**APIアクセスを提供している**サービス。JS SDKも提供している。
-* サービスB : JS SDKを用いてユーザーにサービスAのリソースにアクセスさせる(書き込みなど)。特にサービスB自体はリソースアクセスの必要なし
-* ユーザー
+* サービスA : OAuth 2.0に従い**APIアクセスを提供している**サービス。JS SDKも提供している
+* サービスB : JS SDKを用いてユーザーにサービスAのリソースにアクセスさせる(書き込みなど)。**特にサービスB自体はリソースアクセスの必要なし**
+* ユーザー : サービスBのエントリをサービスAのタイムラインに流すとか
 
 ### シナリオ
 
-* サービスBの開発者はSDKを呼び出す数行のコードを自らが管理しているサービスに張り付ける。このときclient_idを指定し、redirect_uriも事前にサービスAに登録してあるものを指定する。
+サービスB自体はリソースアクセスの必要がないため、アクセストークン受け渡しにフラグメントを利用するImplicitを選択する。
+
+* サービスBの開発者はSDKを呼び出す数行のコードを自らが管理しているサービスに張り付ける。このときclient_idを指定し、redirect_uriも事前にサービスAに登録してあるものを指定する
 * ユーザーアクションにより、OAuth 2.0のAuthorization Requestが送られる(response_type=token)
 * ユーザー同意の後、サービスAはredirect_uriにフラグメントとしてAccess Tokenを受け取る
-* SDKはそのAccess Tokenをパースし、Token Info APIにアクセス
-* レスポンスからAccess Tokenが正しいClientに発行されたことを確認し、リソースアクセス
+* SDKはそのAccess Tokenを用いてToken Info APIにアクセス
+* レスポンスからAccess Tokenが正しいClient(自分自身)に発行されたことなどを確認し、リソースアクセス
 
 ### 課題
 
-* Access Token置換攻撃への対策が必要 : Token Info API or ID Tokenなど。ただし、client側の検証が必要なのが課題。
-* Token Refreshは不要？ : ブラウザなら画面を出さないAuthorization Requestなどを用いてAccess Tokenを更新できるかも
+* Access Tokenを受け渡しするため、置換攻撃への対策が必要 : Token Info API or ID Tokenなど。いずれにせよ、client側の検証が必要なのが課題。
+* Token Refreshは不要？ : ブラウザなら同意画面を出さないAuthorization Requestなどを用いてAccess Tokenを更新できるかも
 
 ## モバイルアプリ/ネイティブアプリ : Public Client + Authorization Code Grant
-
-モバイルアプリケーションなどの場合はカスタムURIスキームを用いてもImplicitでは安全にAccess Tokenをやりとりできないなどの課題がある。
-カスタムURIスキームにクエリパラメータがついていてもサーバーに送られる可能性は低いように思えるため、あえてImplicitではなくAuthorization Code Grantを利用する。
 
 ### 登場人物
 
@@ -54,23 +52,27 @@ OAuth 2.0においてPublic Clientをどう扱うかについて自分の考え�
 
 ### シナリオ
 
+JSアプリとは異なり、カスタムURIスキームにはクエリパラメータがついていても特に問題にならない＝フラグメント必須という条件がなくなると考えられる。
+この条件において、Access Token置き換え問題対策を考える。
+JSアプリ向けにToken検証APIを提供するならImplicitでいいのではという意見もあると思う。たしかにそれほど大きな違いはない。
+Implicit+Token検証APIではAccess Token発行後にclient_idの値を検証するが、client_secretなしのAuthorization Code FlowではAccess Token発行時にclient_idをチェックするぐらいである。
+開発者が意識せずにclient_idの検証ができるという点から、Authorization Codeの利用を推す。
+
 * サービスCの開発者はSDKを呼び出す数行のコードを自らが管理しているアプリに張り付ける。このときclient_idを指定し、redirect_uriも事前にサービスAに登録してあるものを指定する。
 * ユーザーアクションにより、OAuth 2.0のAuthorization Requestが送られる。(response_type=code)
 * ユーザー同意の後、サービスAはredirect_uriにクエリパラメータとしてAuthorization Codeを付加する
 * SDKはそのAuthorization CodeとClient IDを用いてAccess Tokenを要求する(client_secretは空白)
 * SDKはレスポンスに含まれるAccess Tokenを取得して利用
 
-Authorization Code Grantを使うことでclient_idとcodeを共にServerに送信する。これにより異なるclient_idに発行されたAuthorization Codeは利用できない。
+### 課題
 
-### 気になること
-
-* カスタムURIスキームがあるが、アプリに安全にデータを受け渡せる**とは言えない** : これは・・・
-* Client Authenticationにsecretが使えない : client_idのみでAccess Tokenを取得できるという意味ではImplicitと同レベル。公式アプリを母艦にするタイプならAndroidのパッケージ署名などで少し制限できる。
-* クエリパラメータにAuthorization Codeを指定すること : HTTPのURLと異なり、カスタムURIスキームなら問題ない
+* カスタムURIスキームの信頼性 : 同じ値を利用するアプリがいたらどうなるか、などの解はまだ持っていない
+* Client Authenticationの強度低下 : client_idのみでAccess Tokenを取得できるという意味ではImplicitと同レベル。公式アプリを母艦にするタイプならAndroidのパッケージ署名などで少し制限できる
+* クエリパラメータにAuthorization Codeを指定する是非 : HTTPのURLと異なり、カスタムURIスキームなら問題ないと考えている
 
 ## Secret漏えいのリスク
 
-HTTPS通信の監視やリバースエンジニアリングでclient_secretを抜かれた場合、そのclient_secretを用いて何ができるか。
+HTTPS通信の監視やリバースエンジニアリングでclient_secretを抜かれた場合、そのclient_secretを用いて何ができるかがリスクとなる。
 
 * 盗んだClientになりすまし悪さして信用を奪う？ → redirect_uriの制限が緩かったりすれば可能かも
 * Client Credentials Grant対応APIを利用 : 解析系のAPIやユーザー管理などを提供していた場合、利用可能になる
@@ -83,3 +85,10 @@ Client Credentials Grantを利用するAPIがある場合は以下のように�
 * Googleのように一つの"Project"配下にPublic, PrivateなClientをいくつかぶら下げ、PrivateなClientのみにClient Credentials Grant対応APIを提供する形式にする
 
 Client Credentials Grantを利用するAPIがない場合はclient_secret<s>の有無はあまり気にしなくてもよい</s>が漏洩しても直ちに命に影響は無い。
+
+##まとめ
+
+今のところこんな感じが良いのではと思っている。
+
+* JSアプリ : Implicit Grant + Token検証API実装
+* モバイル/ネイティブアプリ : client_secretなしのAuthorization Code Grant 
