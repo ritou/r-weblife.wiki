@@ -13,50 +13,50 @@ OAuth 2.0においてPublic Clientをどう扱うかについて自分の考え�
 > browser-based application), and incapable of secure client
 > authentication via any other means.
 
-一言で「client_secretを安全に保管できない環境で動作するアプリケーション」などと説明されることが多い。  
-これらのPublic Clientの中にもいくつかの特徴を持つアプリケーションが存在し、それぞれに適しているGrant Typeがあるように思っている。
+一言で「client_secretを安全に保管できない環境で動作するアプリケーション」などと説明されることが多い。    
+これらのPublic Clientの中にもいくつかの特徴を持つアプリケーションが存在し、それぞれに適しているGrant Typeがあるように思っている。  
 
 ## JSアプリ : Public Client + Implicit Grant
 
 実はあまりOAuth 2.0を用いたJSアプリというものを意識したことがないので誰かと議論したい点ではある。  
-今は亡き(まだ亡くなってない？)Twitter @anywhereのようなものをイメージする。
+今は亡き(まだ亡くなってない？)Twitter @anywhereのようなものをイメージする。  
 
 ### 登場人物
 
-* サービスA : OAuth 2.0に従い**APIアクセスを提供している**サービス。JS SDKも提供している
-* サービスB : JS SDKを用いてユーザーにサービスAのリソースにアクセスさせる(書き込みなど)。**特にサービスB自体はリソースアクセスの必要なし**
-* ユーザー : サービスBのエントリをサービスAのタイムラインに流すとか
+* サービスA : OAuth 2.0に従い**APIアクセスを提供している**サービス。JS SDKも提供している  
+* サービスB : JS SDKを用いてユーザーにサービスAのリソースにアクセスさせる(書き込みなど)。 **特にサービスB自体はリソースアクセスの必要なし**  
+* ユーザー : サービスB上でサービスAの機能を使いたい人  
 
 ### シナリオ
 
-サービスB自体はリソースアクセスの必要がないため、アクセストークン受け渡しにフラグメントを利用するImplicitを選択する。
+サービスB自体はリソースアクセスの必要がないため、**アクセストークン受け渡しにフラグメントを利用してサーバーにログが残らない** Implicit Grantを選択する。
 
 * サービスBの開発者はSDKを呼び出す数行のコードを自らが管理しているサービスに張り付ける。このときclient_idを指定し、redirect_uriも事前にサービスAに登録してあるものを指定する
 * ユーザーアクションにより、OAuth 2.0のAuthorization Requestが送られる(response_type=token)
 * ユーザー同意の後、サービスAはredirect_uriにフラグメントとしてAccess Tokenを受け取る
-* SDKはそのAccess Tokenを用いてToken Info APIにアクセス
+* SDKはそのAccess Tokenを用いてToken Info APIにアクセス(Access Token置き換え攻撃対策)
 * レスポンスからAccess Tokenが正しいClient(自分自身)に発行されたことなどを確認し、リソースアクセス
 
 ### 課題
 
-* Access Tokenを受け渡しするため、置換攻撃への対策が必要 : Token Info API or ID Tokenなど。いずれにせよ、client側の検証が必要なのが課題。
-* Token Refreshは不要？ : ブラウザなら同意画面を出さないAuthorization Requestなどを用いてAccess Tokenを更新できるかも
+* Access Tokenをフラグメントとして受け渡しするため、置換攻撃への対策が必要 : Token Info API( or ConnectならID Tokenなど)。いずれにせよ、client側の検証が必要。やってくれないと困る。
+* 少ししか使えないの？Token Refreshは不要？ : ブラウザなら同意画面を出さないAuthorization Requestなどを用いてAccess Tokenを更新できるかも。OAuth 2.0の仕様に定義されてはいない。
 
-## モバイルアプリ/ネイティブアプリ : Public Client + Authorization Code Grant
+## モバイルアプリ/ネイティブアプリ : Public Client + Authorization Code Grant(no client_secret)
 
 ### 登場人物
 
-* サービスA : OAuth 2.0に従い**APIアクセスを提供している**サービス。iOS/Android SDK(公式アプリ使ってたり使ってなかったり)も提供している
+* サービスA : OAuth 2.0に従い **APIアクセスを提供している** サービス。iOS/Android SDK(公式アプリ使ってたり使ってなかったり)も提供している
 * サービスC : SDKを用いてユーザーにサービスAのリソースにアクセスさせるアプリケーションを開発
 * ユーザー : サービスCのアプリを利用
 
 ### シナリオ
 
-JSアプリとは異なり、カスタムURIスキームにはクエリパラメータがついていても特に問題にならない＝フラグメント必須という条件がなくなると考えられる。
-この条件において、Access Token置き換え問題対策を考える。
-JSアプリ向けにToken検証APIを提供するならImplicitでいいのではという意見もあると思う。たしかにそれほど大きな違いはない。
-Implicit+Token検証APIではAccess Token発行後にclient_idの値を検証するが、client_secretなしのAuthorization Code FlowではAccess Token発行時にclient_idをチェックするぐらいである。
-開発者が意識せずにclient_idの検証ができるという点から、Authorization Codeの利用を推す。
+JSアプリとは異なり、カスタムURIスキームにはクエリパラメータがついていても特に問題にならない＝フラグメント必須という条件がなくなると考えられる。  
+この条件において、Access Token置き換え問題対策を考える。  
+JSアプリ向けにToken検証APIを提供するならImplicitでいいのではという意見もあると思う。たしかにそれほど大きな違いはない。  
+Implicit+Token検証APIではAccess Token発行後にclient_idの値を検証するが、client_secretなしのAuthorization Code FlowではAccess Token発行時にclient_idをチェックするぐらいである。  
+**開発者が意識せずにclient_idの検証ができるという点から** 、Authorization Codeの利用を推す。
 
 * サービスCの開発者はSDKを呼び出す数行のコードを自らが管理しているアプリに張り付ける。このときclient_idを指定し、redirect_uriも事前にサービスAに登録してあるものを指定する。
 * ユーザーアクションにより、OAuth 2.0のAuthorization Requestが送られる。(response_type=code)
@@ -69,6 +69,11 @@ Implicit+Token検証APIではAccess Token発行後にclient_idの値を検証す
 * カスタムURIスキームの信頼性 : 同じ値を利用するアプリがいたらどうなるか、などの解はまだ持っていない
 * Client Authenticationの強度低下 : client_idのみでAccess Tokenを取得できるという意味ではImplicitと同レベル。公式アプリを母艦にするタイプならAndroidのパッケージ署名などで少し制限できる
 * クエリパラメータにAuthorization Codeを指定する是非 : HTTPのURLと異なり、カスタムURIスキームなら問題ないと考えている
+
+## Client Authenticationの認証強度
+
+* client_idのみの認証となる
+* なりすましをふせぐためにServer側ができることは、利用できるredirect_uriを制限すること
 
 ## Secret漏えいのリスク
 
