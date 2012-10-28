@@ -12,6 +12,12 @@ OAuth関連の何かをここに残す。
 
 ## Scope周り
 
-* [(Server)あるユーザーにClientが異なるScopeを要求した時のToken管理](https://github.com/ritou/r-weblife/wiki/OAuth-2.0-different-scope-authorization)
-* [Clientが要求したScopeをユーザーが拒否できる設計](https://github.com/ritou/r-weblife/wiki/OAuth-2.0-user-deniable-scope)
-* [(Server)理想的なClient管理とは？](https://github.com/ritou/r-weblife/wiki/OAuth-2.0-client-management)
+* [Clientが要求したPermissionをユーザーが拒否できる設計](https://github.com/ritou/r-weblife/wiki/OAuth-2.0-user-deniable-scope)
+
+## 認可情報の管理(Server)
+
+* [認可情報の扱い方](https://github.com/ritou/r-weblife/wiki/OAuth-2.0-authinfo-handling)
+
+## Client管理(Server)
+
+* [理想的なClient管理とは？](https://github.com/ritou/r-weblife/wiki/OAuth-2.0-client-management)
