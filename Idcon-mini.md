@@ -28,3 +28,4 @@ idconは回数を重ねるうちに大規模化、内容の多様化が進んだ
 
 毎回募集するようにする。もしくは前回からの続き的に決める。ちょっとだけIIWを意識。
 
+* [第1回 テーマ募集](https://github.com/ritou/r-weblife/wiki/Idcon-mini-1-theme)
