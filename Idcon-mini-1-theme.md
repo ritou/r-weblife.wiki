@@ -1,5 +1,7 @@
 # idcon mini 第1回 テーマ募集
 
+[idcon mini Vol.1](http://atnd.org/events/34145)
+
 * 日程 : 2012/11/29
 * 会場 : 株式会社ミクシイ　本社 7F 0715
 * 人数 : 30名
