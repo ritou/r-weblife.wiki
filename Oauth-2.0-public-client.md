@@ -55,7 +55,7 @@
 * サービスCの上でサービスBのJSアプリが動いている
 * サービスBのアプリはサービスAのOAuthの結果をサービスBのバックエンドに送って認証* サービスBのアプリはサービスCのコンテンツをサービスAのタイムラインに流す
 
-## モバイルアプリ/ネイティブアプリ(OAuthの結果を認証に利用する) : **Private Client** + Authorization Code Grant
+## モバイルアプリ/ネイティブアプリ(OAuthの結果を認証に利用する) : **Confidential Client** + Authorization Code Grant
 
 ### 登場人物
 
