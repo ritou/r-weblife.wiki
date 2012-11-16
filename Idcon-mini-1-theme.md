@@ -19,6 +19,7 @@
 ** 平行運用、移行において気をつけること(OP/RPそれぞれ)
 * Account Chooserはなぜ流行らないのか(from ritou)
 ** みんなで実装すれば幸せになれるかもって話
+** メアド返すYConnectとの組み合わせ方
 * その他(from twitter)
 ** RealとVirtualのID連携
 ** Identityに紐付くConnectじゃなく、Entityに紐付くConnect
