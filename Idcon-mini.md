@@ -1,4 +1,4 @@
-# idcon mini （案
+# idcon mini
 
 idconは回数を重ねるうちに大規模化、内容の多様化が進んだ。
 それに対し、毎回テーマを絞り、より突っ込んだレベルで実装や設計思想などについて議論できる場を提案する。　　
@@ -24,12 +24,13 @@ idconは回数を重ねるうちに大規模化、内容の多様化が進んだ
 * 懇親会に期待しない
  * 簡単にウニが出ると思うなよ
 
-## 開催実績
-
-* [idcon mini Vol.1](http://atnd.org/events/34145)
-
-## テーマ
+## テーマ、開催実績
 
 毎回募集するようにする。もしくは前回からの続き的に決める。ちょっとだけIIWを意識。
 
-* [第1回 テーマ募集](https://github.com/ritou/r-weblife/wiki/Idcon-mini-1-theme)
+* [idcon mini Vol.1 テーマ](https://github.com/ritou/r-weblife/wiki/Idcon-mini-1-theme)
+ * [idcon mini Vol.1 ATND](http://atnd.org/events/34145)
+ * [idcon mini Vol.1 メモ](https://github.com/ritou/r-weblife/wiki/Idcon-mini-1-log)
+* [idcon mini Vol.2 テーマ](https://github.com/ritou/r-weblife/wiki/Idcon-mini-2-theme)
+ * [idcon mini Vol.2 ATND]()
+ * [idcon mini Vol.2 メモ](https://github.com/ritou/r-weblife/wiki/Idcon-mini-2-log)
