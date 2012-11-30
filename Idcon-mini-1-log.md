@@ -38,9 +38,9 @@
  * Street Identity
   * VerizonのAttr(住所)をJWT(Aggregated)で渡す？
  * Salesforceでなんかあったかな
-  * APIをたくさん返すのか
+  * [Force.com Identity Service](https://wiki.developerforce.com/page/Digging_Deeper_into_OAuth_2.0_on_Force.com#The_Force.com_Identity_Service) API エンドポイントをたくさん返す
  * Email Verifiedとか
-  * Gmailを変え寸だけど、VerifiedかどうかはGoogleに聞くみたいな
+  * Gmailを返すんだけど、VerifiedかどうかはGoogleに聞くみたいな
  * UMA
   * Access Tokenの流れ方をDistributed Clamsっぽく変えても目的は果たせそう？
 
