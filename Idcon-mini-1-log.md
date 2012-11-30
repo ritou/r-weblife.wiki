@@ -1,3 +1,5 @@
+[idcon miniページに戻る](https://github.com/ritou/r-weblife/wiki/Idcon-mini)
+
 # idcon mini Vol.1 メモ
 
 ## OpenID 2.0 to OpenID Connect
