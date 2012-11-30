@@ -1,3 +1,5 @@
+[idcon miniページに戻る](https://github.com/ritou/r-weblife/wiki/Idcon-mini)
+
 # idcon mini 第1回 テーマ募集
 
 [idcon mini Vol.1](http://atnd.org/events/34145)
