@@ -3,9 +3,10 @@ Migration Guide from OpenID AuthN 2.0 to OpenID Connect
 
 (I intend to send this suggestion to OpenID Connect Spec WG.)
 
-I suppose that OP supported 2.0 and both Connect here.  
-OP may stop 2.0 support sometime. Though it may be several years later.  
-In addition, RP may want to implement OpenID Connect which affinity with other API has good if OP is SNS.  
+This document assumes the situation that OP which has already supported OenID 2.0 begins to support OpenID Connect.  
+
+* OP may stop OpenID 2.0 support sometime. Though it may be several years later.  
+* OP may return different User Identifier for each protocols.  
 
 This is suggestion of the procedures for RP to implement OpenID Connect without the re-registration of the user.
 
