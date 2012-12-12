@@ -32,33 +32,33 @@ TBD :
 
 If OP support the request with OpenID Request Object, RP is able to set claims to "id_token" member.
 
-> "id_token":
->  {
->    "claims":
->      {
->       "auth_time": {"essential": true},
->       ...
->       "openid2_claimed_id": {"essential": true},
->       "openid2_realm": "http://oid2rp.example.com/",
->       "acr": { "values":["2"] }
->      },
->    "max_age": 86400
->  }
+> "id_token":  
+>  {  
+>    "claims":  
+>      {  
+>       "auth_time": {"essential": true},  
+>       ...  
+>       "openid2_claimed_id": {"essential": true},  
+>       "openid2_realm": "http://oid2rp.example.com/",  
+>       "acr": { "values":["2"] }  
+>      },  
+>    "max_age": 86400  
+>  }  
 
 ## ID Token
 
 OP includes "openid2_claimed_id" to Payload.
 
-> {
->  "iss": "https://op.example.com",
->  "user_id": "24400320",
->  "aud": "s6BhdRkqt3",
->  "nonce": "n-0S6_WzA2Mj",
->  "exp": 1311281970,
->  "iat": 1311280970,
->  "openid2_claimed_id": "https://op.example.com/u/24400320",
->  ...
-> }
+> {  
+>  "iss": "https://op.example.com",  
+>  "user_id": "24400320",  
+>  "aud": "s6BhdRkqt3",  
+>  "nonce": "n-0S6_WzA2Mj",  
+>  "exp": 1311281970,  
+>  "iat": 1311280970,  
+>  "openid2_claimed_id": "https://op.example.com/u/24400320",  
+>  ...  
+> }  
 
 # RP
 
