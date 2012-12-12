@@ -15,6 +15,37 @@ Through the following procedures, RP can provide OpenID Connect without re-regis
 * OP returns an ID Token including the existing OpenID 2.0  identifier in  OpenID Connect flow.
 * RP will NOT make users confused as much as possible.
 
+## OpenID 2.0
+
+RP uses Claimed Identifier included in Positive Assertions for the user identification.
+The format of this is URL or CanonicalID of XRI.
+
+[OpenID Authentication 2.0 - Final](http://openid.net/specs/openid-authentication-2_0.html#identifying)
+
+> 11.5.  Identifying the end user  
+>   
+> The Claimed Identifier in a successful authentication response SHOULD be used by the Relying Party as a key for local storage of information about the user. The Claimed Identifier MAY be used as a user-visible Identifier. When displaying URL Identifiers, the fragment MAY be omitted.
+
+RP stores the combination of Claimed Identifier and user identifier of own site.  
+
+Some OP supports realm-based PPID.  
+By the document of the ICAM, RP can require PPID for own policy.  
+
+[ICAM OpenID 2.0 Profile](http://www.idmanagement.gov/documents/ICAM_OpenID20Profile.pdf)
+
+> 3.4.2 Private Personal Identifiers 
+> 
+> 1. The IdP MUST establish a unique and persistent pseudonymous end user identifier for each userRP pair.  This Private Personal Identifier (PPID) SHALL be expressed in both the openid.identity and openid.claimed_identity fields within positive assertions about the end user. 
+>  a. The pseudonym is used to identify the end user to the RP in a way that protects the end user's privacy by preventing propagation of the end user's common identifier throughout the Federal Government.   
+>  b. All pseudonyms MUST be globally unique.  
+> i) The IdP MUST NOT use the same pseudonym for an end user at multiple RP realms.   
+> ii) To ensure global uniqueness the IdP SHOULD include an IdP specific base within the PPID.   
+> 2. The IdP MUST protect pseudonyms from disclosure outside of the user-RP pair. 
+> 3. The IdP MUST construct a pseudonym in a way that ensures that it cannot be reverse engineered to help identify an end user across multiple realms. 
+> 4. For purposes of computing the PPID, the IdP MAY normalize the realm by using the fully qualified domain name excluding the pre-pended www domain segment, if included. 
+
+However, most OP returns PPID forcibly.
+
 # OP
 
 ## Dynamic Client Registration
