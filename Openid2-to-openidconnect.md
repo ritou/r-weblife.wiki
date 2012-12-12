@@ -21,9 +21,9 @@ This is suggestion of the procedures for RP to implement OpenID Connect without 
 * OP returns an identifier of OpenID 2.0 by OpenID Connect flow
 * RP does not confuse a user as much as possible
 
-> * Both RP and OP do not change the existing OpenID 2.0 code.
+> * Both RP and OP do not change any existing OpenID 2.0 code.
 > * OP returns an ID Token including the existing OpenID 2.0  identifier in  OpenID Connect flow.
-> * RP will make users confused as much as possible.
+> * RP will NOT make users confused as much as possible.
 
 # OP
 
