@@ -5,14 +5,25 @@ Migration Guide from OpenID AuthN 2.0 to OpenID Connect
 
 This document assumes the situation that OP which has already supported OenID 2.0 begins to support OpenID Connect.  
 
+> This document assumes the situation in which OP is an existing site which supports OpenID 2.0,
+> and now is supporting the OpenID Connect.  
+> OpenID 2.0 will be provided for the time being side by side.
+
+
 * OP may stop OpenID 2.0 support sometime. Though it may be several years later.  
 * OP may return different User Identifier for each protocols.  
 
 This is suggestion of the procedures for RP to implement OpenID Connect without the re-registration of the user.
 
+> Thuru the following procedures, RP can provide OpenID Connect without re-registering existing users.
+
 * Both RP/OP do not have to update implementation of OpenID 2.0
 * OP returns an identifier of OpenID 2.0 by OpenID Connect flow
 * RP does not confuse a user as much as possible
+
+> * Both RP and OP do not have to update implementation of OpenID 2.0
+> * OP returns an ID Token including the existing OpenID 2.0  identifier in  OpenID Connect flow.
+> * RP will make users confused as much as possible.
 
 # OP
 
