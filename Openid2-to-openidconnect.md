@@ -3,27 +3,17 @@ Migration Guide from OpenID AuthN 2.0 to OpenID Connect
 
 (I intend to send this suggestion to OpenID Connect Spec WG.)
 
-This document assumes the situation that OP which has already supported OenID 2.0 begins to support OpenID Connect.  
-
-> This document assumes the situation in which OP is an existing site which supports OpenID 2.0,
-> and now is supporting the OpenID Connect.  
-> OpenID 2.0 will be provided for the time being side by side.
-
+This document assumes the situation in which OP is an existing site which supports OpenID 2.0, and now is supporting the OpenID Connect.  
+OpenID 2.0 will be provided for the time being side by side.
 
 * OP may stop OpenID 2.0 support sometime. Though it may be several years later.  
 * OP may return different User Identifier for each protocols.  
 
-This is suggestion of the procedures for RP to implement OpenID Connect without the re-registration of the user.
+Through the following procedures, RP can provide OpenID Connect without re-registering existing users.
 
-> Thuru the following procedures, RP can provide OpenID Connect without re-registering existing users.
-
-* Both RP/OP do not have to update implementation of OpenID 2.0
-* OP returns an identifier of OpenID 2.0 by OpenID Connect flow
-* RP does not confuse a user as much as possible
-
-> * Both RP and OP do not change any existing OpenID 2.0 code.
-> * OP returns an ID Token including the existing OpenID 2.0  identifier in  OpenID Connect flow.
-> * RP will NOT make users confused as much as possible.
+* Both RP and OP do not change any existing OpenID 2.0 code.
+* OP returns an ID Token including the existing OpenID 2.0  identifier in  OpenID Connect flow.
+* RP will NOT make users confused as much as possible.
 
 # OP
 
@@ -43,33 +33,33 @@ TBD :
 
 If OP support the request with OpenID Request Object, RP is able to set claims to "id_token" member.
 
-> "id_token":  
->  {  
->    "claims":  
->      {  
->       "auth_time": {"essential": true},  
->       ...  
->       "openid2_claimed_id": {"essential": true},  
->       "openid2_realm": "http://oid2rp.example.com/",  
->       "acr": { "values":["2"] }  
->      },  
->    "max_age": 86400  
->  }  
+    "id_token":  
+     {  
+       "claims":  
+         {  
+          "auth_time": {"essential": true},  
+          ...  
+          "openid2_claimed_id": {"essential": true},  
+          "openid2_realm": "http://oid2rp.example.com/",  
+          "acr": { "values":["2"] }  
+         },  
+       "max_age": 86400  
+     }  
 
 ## ID Token
 
 OP includes "openid2_claimed_id" to Payload.
 
-> {  
->  "iss": "https://op.example.com",  
->  "user_id": "24400320",  
->  "aud": "s6BhdRkqt3",  
->  "nonce": "n-0S6_WzA2Mj",  
->  "exp": 1311281970,  
->  "iat": 1311280970,  
->  "openid2_claimed_id": "https://op.example.com/u/24400320",  
->  ...  
-> }  
+    {  
+     "iss": "https://op.example.com",  
+     "user_id": "24400320",  
+     "aud": "s6BhdRkqt3",  
+     "nonce": "n-0S6_WzA2Mj",  
+     "exp": 1311281970,  
+     "iat": 1311280970,  
+     "openid2_claimed_id": "https://op.example.com/u/24400320",  
+     ...  
+    }  
 
 # RP
 
