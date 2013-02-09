@@ -26,6 +26,6 @@ JICS2013 2日間の中で取り上げられそうな技術ネタからいくつ�
 * ABFAB : 
 
 もしくはこの話とか。
-* [http://openid-foundation-japan.github.com/rfc6819.ja.html] : ritou(これはやりすぎみたいな話をしたい)
+* http://openid-foundation-japan.github.com/rfc6819.ja.html : ritou(これはやりすぎみたいな話をしたい)
 
 内容決まんなかったらやらない！
