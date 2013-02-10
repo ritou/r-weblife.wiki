@@ -19,6 +19,7 @@ JICS2013 2日間の中で取り上げられそうな技術ネタからいくつ�
 Twitterなどでなんとなく発言したのをritouが拾ってテキトーに書き込むことがあります。
 
 * OpenID Connect : 
+ - 「Self-Issued OPをOneIDチックにできるんではないでしょうか的な小話」(hdknr)
 * Account Chooser : 
 * Backplane Exchange : 某y氏
 * OAuth : 
@@ -26,6 +27,7 @@ Twitterなどでなんとなく発言したのをritouが拾ってテキトー�
 * WebFinger : ritou, 某y氏
 * SCIM : 
 * ABFAB : 
+ - 「ABFABは初めて聞きましたが、トークンをクレデンシャルとして使ってイントロスペクトしたり、とかではどうでしょうか的小話」(hdknr)
 
 もしくはこの話とか。
 * http://openid-foundation-japan.github.com/rfc6819.ja.html : ritou(これはやりすぎみたいな話をしたい)
