@@ -16,12 +16,14 @@ JICS2013 2日間の中で取り上げられそうな技術ネタからいくつ�
 
 取り上げたいネタの隣にユーザー名みたいなものを記入してください。
 具体的に何か言いたいことあれば括弧で囲んでください。
+Twitterなどでなんとなく発言したのをritouが拾ってテキトーに書き込むことがあります。
+
 * OpenID Connect : 
 * Account Chooser : 
-* Backplane Exchange : 
+* Backplane Exchange : 某y氏
 * OAuth : 
 * JWT/JOSE : 
-* WebFinger : ritou
+* WebFinger : ritou, 某y氏
 * SCIM : 
 * ABFAB : 
 
