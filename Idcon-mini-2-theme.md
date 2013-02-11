@@ -25,7 +25,7 @@ Twitterなどでなんとなく発言したのをritouが拾ってテキトー�
 * OAuth : 
 * JWT/JOSE : 
 * WebFinger : ritou, 某y氏
-* SCIM : 
+* SCIM : ritou(phr_eidentityがネタを持ってきてくれるとか)
 * ABFAB : 
  - 「ABFABは初めて聞きましたが、トークンをクレデンシャルとして使ってイントロスペクトしたり、とかではどうでしょうか的小話」(hdknr)
 
