@@ -1,14 +1,14 @@
 [idcon miniページに戻る](https://github.com/ritou/r-weblife/wiki/Idcon-mini)
 
-# idcon mini 第2回 テーマ募集
+# idcon mini 第2回 テーマ募集 終了
 
-* ATND : 内容決まったら作る
+* ATND : [atnd.org/events/36953](atnd.org/events/36953)
 * 日程 : 2/27(水)はどうかね
 * 会場 : たぶん渋谷
 * 人数 : 多くても20人ぐらいだろ!
 * テーマ : 「JICS 2013 傾向と対策 ~これで外タレID厨も怖くない~」
 
-## 内容
+## テーマ募集時のメモ
 
 JICS2013 2日間の中で取り上げられそうな技術ネタからいくつか選ぼうかと思います。
 * 1日目 : https://jics.nii.ac.jp/timetable/
@@ -33,3 +33,10 @@ Twitterなどでなんとなく発言したのをritouが拾ってテキトー�
 * http://openid-foundation-japan.github.com/rfc6819.ja.html : ritou(これはやりすぎみたいな話をしたい)
 
 内容決まんなかったらやらない！
+
+## 実際の内容
+
+実際の内容はATNDリンクを参照。
+２つで時間が終わった。
+* OpenID Connect : OneID的なSIOP(Self Issued OpenID Provider)の話
+* SCIM : プロビジョニングにおけるSCIM vs Graph
