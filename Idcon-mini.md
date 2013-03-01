@@ -28,9 +28,10 @@ idconは回数を重ねるうちに大規模化、内容の多様化が進んだ
 
 毎回募集するようにする。もしくは前回からの続き的に決める。ちょっとだけIIWを意識。
 
-* [idcon mini Vol.1 テーマ](https://github.com/ritou/r-weblife/wiki/Idcon-mini-1-theme)
+* [idcon mini Vol.1](https://github.com/ritou/r-weblife/wiki/Idcon-mini-1-theme)
  * [idcon mini Vol.1 ATND](http://atnd.org/events/34145)
  * [idcon mini Vol.1 メモ](https://github.com/ritou/r-weblife/wiki/Idcon-mini-1-log)
-* [idcon mini Vol.2 テーマ](https://github.com/ritou/r-weblife/wiki/Idcon-mini-2-theme)
- * [idcon mini Vol.2 ATND]()
- * [idcon mini Vol.2 メモ](https://github.com/ritou/r-weblife/wiki/Idcon-mini-2-log)
+* [idcon mini Vol.2](https://github.com/ritou/r-weblife/wiki/Idcon-mini-2-theme)
+ * [idcon mini Vol.2 ATND](http://atnd.org/events/36953)
+ * <del>[idcon mini Vol.2 メモ](https://github.com/ritou/r-weblife/wiki/Idcon-mini-2-log)</del>
+* [idcon mini Vol.3](https://github.com/ritou/r-weblife/wiki/Idcon-mini-3-theme)
