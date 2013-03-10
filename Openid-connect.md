@@ -7,4 +7,8 @@ OpenID Connect関連の何かをここに残す。
 
 ## Specs
 
+自分用メモ。いじってくれても良いけど翻訳する気はない。
+
 * [OpenID Connect Basic Client Profile](https://github.com/ritou/r-weblife/wiki/OpenID-Connect-Specs-Basic)
+* [OpenID Connect Implicit Client Profile](https://github.com/ritou/r-weblife/wiki/OpenID-Connect-Specs-Implicit)
+
