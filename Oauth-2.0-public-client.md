@@ -69,11 +69,11 @@ JSアプリとは異なり、カスタムURIスキームにはクエリパラメ
 Implicit Grant + バックエンドにAccess Token送って認証するよりは、もうバックエンドにAuthorization Codeを送って処理を任せればいい。
 
 * サービスDの開発者はサービスAのSDKを自らが管理しているアプリに導入する。このときclient_idを指定し、redirect_uriも事前にサービスAに登録してあるものを指定する。
-* ユーザーアクションにより、OAuth 2.0のAuthorization Requestが送られる。(response_type=code) 
+* ユーザーアクションにより、サービスDのアプリからOAuth 2.0のAuthorization Requestが送られる。(response_type=code) 
  * このとき、バックエンドのWebサーバーに問い合わせてアプリ-Webサーバー間でセッション的なものが張ってあり、Webサーバー側でそのセッションに紐づけたstateパラメータを払いだして管理しておけると後の処理が楽
  * アプリはWebサーバーから受け取ったstateパラメータをAuthorization Requestに含む
-* ユーザー同意の後、サービスAはサービスDのredirect_uriにクエリパラメータとしてcode(Authorization Code), stateを付加する
-* サービスDはSDKの関数からもらったcode, stateをバックエンドのWebサーバーに送信
+* ユーザー同意の後、サービスAはサービスDのredirect_uri(アプリ)にクエリパラメータとしてcode(Authorization Code), stateを付加する
+* サービスDのアプリはSDKの関数からもらったcode, stateをバックエンドのWebサーバーに送信
 * サービスDのWebサーバーは保存してあるclient_secretを用いてAccess Tokenに交換し、Profile APIなどをたたいてユーザー認証を行う
  * このとき、Webサーバー側が保存しているstateパラメータとの突合せを行う(CSRF対策)
 * サービスDのアプリはその結果(と必要ならばAccess Token)をもらう
