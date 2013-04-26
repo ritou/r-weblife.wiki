@@ -25,7 +25,7 @@
 
 ## JSアプリ(OAuthの結果を認証に利用しない) : Public Client + Implicit Grant
 
-ここでは今は亡き(まだ亡くなってない？)Twitter @anywhereのようなものをイメージする。  
+ここでは今は亡きTwitter @anywhereのようなものをイメージする。  
 
 ### 登場人物
 
@@ -60,7 +60,7 @@
 ### 登場人物
 
 * サービスA : OAuth 2.0に従い **APIアクセスを提供している** サービス。iOS/Android SDK(公式アプリ使ってたり使ってなかったり)も提供している
-* サービスD : SDKを用いてユーザーにサービスAのリソースにアクセスさせるアプリケーションを開発。 **バックエンドにTokenを送って認証に利用している** 
+* サービスD : SDKを用いてユーザーにサービスAのリソースにアクセスさせるアプリケーションを開発。 **バックエンドのWebサーバーと連携してOAuthの結果を認証に利用している**
 * ユーザー : サービスDのアプリを利用
 
 ### シナリオ
@@ -69,11 +69,15 @@ JSアプリとは異なり、カスタムURIスキームにはクエリパラメ
 Implicit Grant + バックエンドにAccess Token送って認証するよりは、もうバックエンドにAuthorization Codeを送って処理を任せればいい。
 
 * サービスDの開発者はサービスAのSDKを自らが管理しているアプリに導入する。このときclient_idを指定し、redirect_uriも事前にサービスAに登録してあるものを指定する。
-* ユーザーアクションにより、OAuth 2.0のAuthorization Requestが送られる。(response_type=code)
+* ユーザーアクションにより、OAuth 2.0のAuthorization Requestが送られる。(response_type=code) 
+ * このとき、バックエンドのWebサーバーに問い合わせてアプリ-Webサーバー間でセッション的なものが張ってあり、Webサーバー側でそのセッションに紐づけたstateパラメータを払いだして管理しておけると後の処理が楽
+ * アプリはWebサーバーから受け取ったstateパラメータをAuthorization Requestに含む
 * ユーザー同意の後、サービスAはサービスDのredirect_uriにクエリパラメータとしてcode(Authorization Code), stateを付加する
-* サービスDはSDKの関数からもらったcodeをバックエンドのシステムに送信
-* サービスDのバックエンドは保存してあるclient_secretを用いてAccess Tokenに交換し、Profile APIなどをたたいてユーザー認証を行う
-* サービスDのモバイルアプリはその結果とAccess Tokenをもらう
+* サービスDはSDKの関数からもらったcode, stateをバックエンドのWebサーバーに送信
+* サービスDのWebサーバーは保存してあるclient_secretを用いてAccess Tokenに交換し、Profile APIなどをたたいてユーザー認証を行う
+ * このとき、Webサーバー側が保存しているstateパラメータとの突合せを行う(CSRF対策)
+* サービスDのアプリはその結果(と必要ならばAccess Token)をもらう
+ * APIアクセスはWebサーバーに任せて、アプリにAccess Tokenを渡さない方がいいとも思う
 
 ### 課題
 
@@ -106,7 +110,7 @@ JSアプリとは異なり、カスタムURIスキームにはクエリパラメ
 
 ## Client Authenticationの認証強度
 
-* client_idのみの認証となる
+* バックエンドのWebサーバーが存在しない場合はclient_idのみの認証となる
 * なりすましをふせぐためにServer側ができることは、利用できるredirect_uriを制限することぐらい
 
 ## Secret漏えいのリスク
@@ -121,6 +125,7 @@ HTTPS通信の監視やリバースエンジニアリングでclient_secretを�
 
 Client Credentials Grantを利用するAPIがある場合は以下のようにすべきと考える。
 * Public Clientにはclient_secretを発行せず、Client Credentials Grant対応APIにはアクセスさせない(Token EndpointでAccess Tokenを発行しない)
+ * Server側で厳密に管理というか強制するのは難しい
 * Googleのように一つの"Project"配下にPublic, PrivateなClientをいくつかぶら下げ、PrivateなClientのみにClient Credentials Grant対応APIを提供する形式にする
 
 Client Credentials Grantを利用するAPIがない場合はclient_secretが漏洩しても直ちに命に影響は無い。
@@ -131,7 +136,7 @@ Client Credentials Grantを利用するAPIがない場合はclient_secretが漏�
 
 * JSアプリから使いたいときはImplicit Grant
 * モバイル/ネイティブアプリでOAuth結果を認証に使わない場合はImplicit Grantもしくはclient_secretなしのAuthorization Code Grant
-* モバイル/ネイティブアプリでOAuth結果を認証に使う場合はclient_secretありのAuthorization Code Grantでやらせればいいじゃない
+* モバイル/ネイティブアプリでOAuth結果を認証に使う場合はclient_secretありのAuthorization Code GrantでバックエンドのWebサーバーにいろいろやらせればいいじゃない
 
 ### Server側はどう実装していくべきか
 
