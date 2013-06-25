@@ -1,6 +1,9 @@
 # Public Clientの扱い(既にAuthorization Code GrantをサポートしているServer編)
 ***
 
+モバイルアプリとOAuthについての最新の考えはこちら
+https://github.com/ritou/r-weblife/wiki/OAuth-2.0-for-Mobile-App
+
 下記のことを意識して書いているので、汎用的なものではなくなったかもしれない。
 
 * 既にAuthorization Code Grantをサポートしていて、Public Clientへの対応を検討しているServerはどのように機能を拡張していくべきか
