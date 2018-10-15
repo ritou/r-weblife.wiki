@@ -11,7 +11,7 @@
 
 ### Token Binding の参考になりそうな資料
 
-(ここ充実させるPull Request募集!)
+(良さそうなのあったら追記ｵﾅｼｬｽ)
 
 * 英語
   * [The core Token Binding specs are now RFCs 8471, 8472, and 8473](http://self-issued.info/?p=1924)
