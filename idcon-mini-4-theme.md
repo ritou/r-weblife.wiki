@@ -18,6 +18,6 @@
   * [It’s time for token binding](https://www.microsoft.com/en-us/microsoft-365/blog/2018/08/21/its-time-for-token-binding/)
   * [6/25 Token Binding | Identiverse 2018](https://www.youtube.com/watch?v=m6ssv-MtJDw)
 * 日本語(古い情報だとどうなのかは自分で見極めろ！)
-  * [OAuth 2.0 Token Binding - マイクロソフト系技術情報 Wiki]（https://techinfoofmicrosofttech.osscons.jp/index.php?OAuth%202.0%20Token%20Binding）
+  * [OAuth 2.0 Token Binding - マイクロソフト系技術情報 Wiki ](https://techinfoofmicrosofttech.osscons.jp/index.php?OAuth%202.0%20Token%20Binding)
   * [Nginxのtoken binding実装を試す - ASnoKaze blog](https://asnokaze.hatenablog.com/entry/20161125/1480007879)
   * [Token Bindingについて｜株式会社レピダム](https://lepidum.co.jp/blog/2016-12-20/tokbind/)
