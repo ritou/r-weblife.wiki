@@ -35,3 +35,5 @@ idconは回数を重ねるうちに大規模化、内容の多様化が進んだ
  * [idcon mini Vol.2 ATND](http://atnd.org/events/36953)
  * <del>[idcon mini Vol.2 メモ](https://github.com/ritou/r-weblife/wiki/Idcon-mini-2-log)</del>
 * [idcon mini Vol.3](https://github.com/ritou/r-weblife/wiki/Idcon-mini-3-theme)
+* [idcon mini Vol.4](https://github.com/ritou/r-weblife/wiki/Idcon-mini-4-theme)
+
