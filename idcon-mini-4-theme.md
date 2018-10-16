@@ -4,15 +4,17 @@
 
 * 概要 by ???
 * 仕様紹介 by ???
-  * [RFC 8471](https://tools.ietf.org/html/rfc8471): The Token Binding Protocol Version 1.0
-  * [RFC 8472](https://tools.ietf.org/html/rfc8472): Transport Layer Security (TLS) Extension for Token Binding Protocol Negotiation
-  * [RFC 8473](https://tools.ietf.org/html/rfc8473): Token Binding over HTTP
 * (その他何かあれば)
 
 ### Token Binding の参考になりそうな資料
 
 (良さそうなのあったら追記ｵﾅｼｬｽ)
 
+* RFC & Draft Specs
+  * [RFC 8471](https://tools.ietf.org/html/rfc8471): The Token Binding Protocol Version 1.0
+  * [RFC 8472](https://tools.ietf.org/html/rfc8472): Transport Layer Security (TLS) Extension for Token Binding Protocol Negotiation
+  * [RFC 8473](https://tools.ietf.org/html/rfc8473): Token Binding over HTTP
+  * [OAuth 2.0 Token Binding](https://tools.ietf.org/id/draft-ietf-oauth-token-binding-07.html)
 * 英語
   * [The core Token Binding specs are now RFCs 8471, 8472, and 8473](http://self-issued.info/?p=1924)
   * [It’s time for token binding](https://www.microsoft.com/en-us/microsoft-365/blog/2018/08/21/its-time-for-token-binding/)
